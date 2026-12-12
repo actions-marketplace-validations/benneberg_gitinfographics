@@ -37,7 +37,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^5.0.4",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "rollup": "^4.70.1",
     "rollup-plugin-dts": "^6.5.1",
     "tailwindcss": "^4.1.14",
