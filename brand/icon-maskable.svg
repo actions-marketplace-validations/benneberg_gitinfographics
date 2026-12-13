@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GitInfoGraphics">
+  <rect width="512" height="512" rx="0" fill="#141923"/>
+  <g transform="translate(256 256) scale(0.76) translate(-256 -241)">
+  <rect x="112" y="284" width="80" height="120" rx="20" fill="#F7F9FC"/>
+  <rect x="216" y="216" width="80" height="188" rx="20" fill="#FF5533"/>
+  <rect x="320" y="150" width="80" height="254" rx="20" fill="#FF5533"/>
+  <path d="M152 344 L256 282 L360 124" fill="none" stroke="#141923" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 344 L256 282 L360 124" fill="none" stroke="#F7F9FC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="344" r="30" fill="#141923"/><circle cx="152" cy="344" r="19" fill="#F7F9FC"/>
+  <circle cx="256" cy="282" r="30" fill="#141923"/><circle cx="256" cy="282" r="19" fill="#F7F9FC"/>
+  <circle cx="360" cy="124" r="46" fill="#141923"/><circle cx="360" cy="124" r="35" fill="#FF5533"/>
+  </g>
+</svg>

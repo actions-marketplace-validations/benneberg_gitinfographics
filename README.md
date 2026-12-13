@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./brand/icon.svg" width="96" height="96" alt="GitInfoGraphics logo">
+</p>
+
 # GitInfoGraphics
 
 > Turn a README into a clean SVG or PNG infographic. Deterministic, offline, no AI, no API key. Use it in the browser, from the command line, or as a GitHub Action.

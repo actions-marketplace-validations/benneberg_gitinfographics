@@ -17,6 +17,7 @@ npm run lint    # type check
 - `packages/cli`: the command-line tool (bundled with esbuild).
 - `src/`: the React studio. It imports the engine from the packages.
 - `test/`: golden snapshots, fixtures and security tests.
+- `brand/`: logo sources and exports. Edit `scripts/build-brand.mjs` and run `npm run brand`; do not edit the generated files by hand.
 
 ## Changing rendering on purpose
 

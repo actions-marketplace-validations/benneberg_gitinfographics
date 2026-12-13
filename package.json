@@ -19,7 +19,8 @@
     "size-budget": "node scripts/bundle-size-budget.mjs",
     "cli": "tsx packages/cli/src/bin.ts",
     "build:cli": "node scripts/build-cli.mjs",
-    "smoke": "node scripts/smoke-test.mjs"
+    "smoke": "node scripts/smoke-test.mjs",
+    "brand": "node scripts/build-brand.mjs"
   },
   "dependencies": {
     "@fontsource/fira-code": "^5.3.1",
@@ -38,6 +39,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^5.0.4",
     "esbuild": "^0.25.0",
+    "opentype.js": "^2.0.0",
     "rollup": "^4.70.1",
     "rollup-plugin-dts": "^6.5.1",
     "tailwindcss": "^4.1.14",

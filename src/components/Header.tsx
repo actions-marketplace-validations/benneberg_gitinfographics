@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import {
   Github,
-  Sparkles,
   Download,
   Copy,
-  Layers,
   FileCode2,
   RefreshCw,
   Search,
@@ -87,9 +85,13 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Brand & Preset Row */}
         <div className="flex items-center justify-between w-full md:w-auto gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-stone-900 text-stone-50 flex items-center justify-center shrink-0 shadow-2xs">
-              <Layers className="w-4 h-4" />
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+              width={32}
+              height={32}
+              className="w-8 h-8 shrink-0 rounded-lg shadow-2xs"
+            />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-semibold text-base tracking-tight text-stone-900">
