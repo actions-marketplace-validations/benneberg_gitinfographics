@@ -57,7 +57,6 @@ import {
   Sparkles,
   Palette,
   MoreVertical,
-  Layers,
   FileText,
   Sliders,
   Share2,
@@ -595,9 +594,13 @@ export default function App() {
       {/* ========================================================================= */}
       <header className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/90 px-3.5 py-2.5 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-stone-900 text-white flex items-center justify-center shadow-xs">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            width={32}
+            height={32}
+            className="w-8 h-8 shrink-0 rounded-lg shadow-xs"
+          />
           <div>
             <h1 className="text-sm font-bold tracking-tight text-stone-900 leading-none">GitInfoGraphics</h1>
             <p className="text-[10px] text-stone-500 font-medium truncate max-w-[140px] mt-0.5">
