@@ -83,6 +83,10 @@ run(`${bin} generate --input README.md --output out.png --scale 1`);
 const png = fs.readFileSync(path.join(tmp, 'out.png'));
 if (png.subarray(1, 4).toString() !== 'PNG') throw new Error('CLI PNG output wrong');
 console.log(`[smoke] CLI svg (${svg.length} B) and png (${png.length} B) ok`);
+// Documented short flags must work too (regression: -i/-o were parsed as booleans and crashed).
+run(`${bin} generate -i README.md -o short.svg -f svg`);
+if (fs.readFileSync(path.join(tmp, 'short.svg'), 'utf8') !== svg) throw new Error('short flags produced different output');
+console.log('[smoke] CLI short flags (-i -o -f) ok');
 
 // ---- TypeScript consumers: the published .d.ts must resolve under every module setting ----
 // (Regression: per-file declarations with extensionless imports broke node16/nodenext users, whose

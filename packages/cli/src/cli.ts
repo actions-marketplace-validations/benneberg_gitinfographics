@@ -42,6 +42,14 @@ function loadConfigFile(customPath?: string): CLIConfig {
   return {};
 }
 
+// Flags that never take a value. Every other flag consumes the next argument as its value, so
+// `-i README.md -o out.svg` and `--input README.md --output out.svg` behave identically.
+const BOOLEAN_FLAGS = new Set(['no-qr', 'h', 'help', 'v', 'version']);
+// Flags that require a value; passing one without it is reported clearly instead of crashing later.
+const VALUE_FLAGS = new Set([
+  'input', 'i', 'output', 'o', 'format', 'f', 'theme', 'layout', 'repo', 'r', 'token', 'scale', 'config',
+]);
+
 function parseArgs(args: string[]): { command: string; flags: Record<string, string | boolean> } {
   const flags: Record<string, string | boolean> = {};
   let command = 'help';
@@ -50,26 +58,29 @@ function parseArgs(args: string[]): { command: string; flags: Record<string, str
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === '--') continue;
-    if (arg.startsWith('--')) {
-      const eqIdx = arg.indexOf('=');
+    if (arg.startsWith('-') && arg.length > 1) {
+      const body = arg.startsWith('--') ? arg.slice(2) : arg.slice(1);
+      const eqIdx = body.indexOf('=');
       if (eqIdx !== -1) {
-        const key = arg.slice(2, eqIdx);
-        const val = arg.slice(eqIdx + 1);
-        flags[key] = val;
-      } else {
-        const key = arg.slice(2);
-        if (i + 1 < args.length && !args[i + 1].startsWith('-')) {
-          flags[key] = args[i + 1];
-          i++;
-        } else {
-          flags[key] = true;
-        }
+        flags[body.slice(0, eqIdx)] = body.slice(eqIdx + 1);
+        continue;
       }
-    } else if (arg.startsWith('-')) {
-      const key = arg.slice(1);
-      flags[key] = true;
+      if (BOOLEAN_FLAGS.has(body)) {
+        flags[body] = true;
+      } else if (i + 1 < args.length && !args[i + 1].startsWith('-')) {
+        flags[body] = args[i + 1];
+        i++;
+      } else {
+        flags[body] = true;
+      }
     } else {
       positional.push(arg);
+    }
+  }
+
+  for (const key of VALUE_FLAGS) {
+    if (flags[key] === true) {
+      throw new Error(`Option ${key.length === 1 ? '-' : '--'}${key} requires a value.`);
     }
   }
 
@@ -177,7 +188,15 @@ export async function svgToPng(svg: string, scale = 2): Promise<Buffer> {
 }
 
 export async function runCLI(argv: string[] = process.argv.slice(2)): Promise<void> {
-  const { command, flags } = parseArgs(argv);
+  let parsed: ReturnType<typeof parseArgs>;
+  try {
+    parsed = parseArgs(argv);
+  } catch (err) {
+    console.error(`Error: ${err instanceof Error ? err.message : err}`);
+    console.error('Run "gitinfographics --help" for usage.');
+    process.exit(1);
+  }
+  const { command, flags } = parsed;
 
   if (command === 'version' || flags.version || flags.v) {
     console.log(`gitinfographics v${VERSION}`);

@@ -16,3 +16,6 @@ packages/*/src/*.d.ts
 
 # CCC output is generated in CI (see .github/workflows/ccc.yml) and uploaded as an artifact
 .llm-context/
+
+# AI Studio scratch uploads
+public/assets/aistudio/
