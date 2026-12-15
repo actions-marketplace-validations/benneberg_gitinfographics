@@ -106,4 +106,37 @@ High-velocity automated deployment pipeline.
       err.mockRestore();
     }
   });
+
+  it('accepts the documented short flags (-i, -o, -f) exactly like the long ones', async () => {
+    const shortOut = path.join(testDir, 'short.svg');
+    await runCLI(['generate', '-i', readmePath, '-o', shortOut]);
+    const longOut = path.join(testDir, 'long.svg');
+    await runCLI(['generate', '--input', readmePath, '--output', longOut]);
+    expect(fs.readFileSync(shortOut, 'utf8')).toBe(fs.readFileSync(longOut, 'utf8'));
+    const pngOut = path.join(testDir, 'short.png');
+    await runCLI(['generate', '-i', readmePath, '-o', pngOut, '-f', 'png', '--scale', '1']);
+    expect(fs.readFileSync(pngOut).subarray(1, 4).toString()).toBe('PNG');
+  }, 30_000);
+
+  it('does not swallow a following argument after a boolean flag', async () => {
+    const out = path.join(testDir, 'noqr.svg');
+    await runCLI(['generate', '--no-qr', '-i', readmePath, '-o', out]);
+    expect(fs.existsSync(out)).toBe(true);
+  });
+
+  it('reports a missing option value clearly instead of crashing', async () => {
+    const exit = vi.spyOn(process, 'exit').mockImplementation(((code?: number) => {
+      throw new Error(`exit:${code}`);
+    }) as never);
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      await expect(runCLI(['generate', '-i', readmePath, '-o'])).rejects.toThrow();
+      const printed = err.mock.calls.flat().join(' ');
+      expect(printed).toMatch(/-o requires a value/);
+      expect(printed).not.toMatch(/toLowerCase|not a function/);
+    } finally {
+      exit.mockRestore();
+      err.mockRestore();
+    }
+  });
 });

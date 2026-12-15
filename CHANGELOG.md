@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3
+
+### Fixed
+- CLI: the documented short flags `-i`, `-o` and `-f` crashed (`outPath.toLowerCase is not a function`) because they were parsed as booleans. Short and long flags now behave the same, a boolean flag such as `--no-qr` no longer swallows the next argument, and a missing option value gives a clear error message.
+- Removed leftover AI Studio scratch files that were being published with the studio from `public/assets/`.
+
+### Added
+- Regression tests and a smoke-test step for the short flags.
+
 ## Unreleased
 
 ### Added

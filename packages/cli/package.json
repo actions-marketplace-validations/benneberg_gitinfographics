@@ -1,6 +1,6 @@
 {
   "name": "gitinfographics",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Deterministic, no-AI CLI that turns a README or GitHub repo into a clean SVG or PNG infographic.",
   "type": "module",
   "bin": {

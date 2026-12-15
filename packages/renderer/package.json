@@ -1,6 +1,6 @@
 {
   "name": "@gitinfographics/renderer",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Zero-DOM Scandinavian minimalist SVG infographic vector rendering engine with dual-viewport reflow.",
   "type": "module",
   "main": "./dist/index.cjs",
